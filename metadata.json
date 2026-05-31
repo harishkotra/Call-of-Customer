@@ -1,0 +1,6 @@
+{
+  "name": "Call of Customer",
+  "description": "AI-Powered Voice Customer Experience Battle Game",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

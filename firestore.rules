@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global helper methods
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming(req) {
+      return req.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Rules for General Rooms
+    match /rooms/{roomId} {
+      // Anyone can look up / read a specific room to join or poll state
+      allow get: if true;
+      allow list: if false; // Block loose group listing
+
+      // Authenticated users can create or update specific room states
+      allow create: if isSignedIn() 
+        && isValidId(roomId) 
+        && incoming(request).id == roomId
+        && incoming(request).currentRound is number
+        && incoming(request).totalRounds is number;
+
+      allow update: if isSignedIn()
+        && isValidId(roomId);
+
+      // Room deletions are restricted
+      allow delete: if false;
+    }
+
+  }
+}

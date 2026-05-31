@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Complaint": {
+      "title": "Complaint",
+      "description": "A generated customer complaint challenge with styling categories.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "archetypeId": { "type": "string" },
+        "archetypeName": { "type": "string" },
+        "avatarEmoji": { "type": "string" }
+      },
+      "required": ["id", "text", "category", "difficulty", "archetypeId", "archetypeName", "avatarEmoji"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "An operator participating in the battle lobby",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "avatarEmoji": { "type": "string" },
+        "score": { "type": "number" },
+        "ready": { "type": "boolean" },
+        "isHost": { "type": "boolean" },
+        "powerup": { "type": "string" }
+      },
+      "required": ["id", "name", "avatarEmoji", "score", "ready", "isHost"]
+    },
+    "PlayerResponse": {
+      "title": "PlayerResponse",
+      "description": "A submitted transcript and its score breakdown evaluation",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "transcript": { "type": "string" },
+        "submitted": { "type": "boolean" },
+        "loading": { "type": "boolean" }
+      },
+      "required": ["playerId", "playerName", "transcript", "submitted", "loading"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "A persistent multiplayer customer call room",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hostId": { "type": "string" },
+        "status": { "type": "string", "enum": ["lobby", "reveal", "recording", "results", "podium"] },
+        "currentRound": { "type": "number" },
+        "totalRounds": { "type": "number" },
+        "roundDuration": { "type": "number" },
+        "timerStartedAt": { "type": "number" },
+        "resultsShownAt": { "type": "number" }
+      },
+      "required": ["id", "hostId", "status", "currentRound", "totalRounds", "roundDuration"]
+    }
+  },
+  "firestore": {
+    "rooms/{roomId}": {
+      "schema": "GameRoom",
+      "description": "Stores individual active multiplayer rooms and state data"
+    }
+  }
+}
