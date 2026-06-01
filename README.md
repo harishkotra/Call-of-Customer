@@ -4,8 +4,6 @@
 
 Call of Customer is a game-show styled, full-stack, real-time voice training grounds for Customer Experience (CX) professionals and operators. Whether practicing solo or battling head-to-head in cooperative multiplayer rooms, players must handle randomized, multi-tier-rage customer complaints. Incorporating voice recognition, AI-powered sentiment and resolution scoring (powered server-side by the **Gemini API**), retro-synth soundscapes, custom hardware haptic triggers, and real-time multiplayer coordination, Call of Customer gamifies active-listening and conflict resolution like never before.
 
-<img width="1233" height="1290" alt="Screenshot at Jun 01 22-42-25" src="https://github.com/user-attachments/assets/da7ed557-6cd9-4c95-9ac1-b5b73f309fb8" />
-
 ---
 
 ## Design Philosophy & Aesthetic
